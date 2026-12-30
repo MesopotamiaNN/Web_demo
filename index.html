@@ -61,27 +61,26 @@ body{
  border:1px solid var(--glass-border);border-radius:var(--radius);
  box-shadow:var(--shadow);margin-bottom:20px;position:sticky;top:15px;z-index:100;
 }
-.navbar .logo{display:flex;align-items:center;gap:8px;font-size:1.15rem;font-weight:900;color:var(--primary);text-decoration:none;min-width:0}
+.brand-wrap{display:flex;align-items:center;gap:8px;min-width:0}
+.logo-menu-btn{
+ background:transparent;border:none;color:var(--accent);
+ font-size:1.25rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+ padding:4px;border-radius:10px;transition:var(--transition);flex-shrink:0;
+}
+.logo-menu-btn:hover{transform:scale(1.14) rotate(5deg);color:var(--primary-light)}
+[data-theme="dark"] .logo-menu-btn:hover{color:#fff}
+.navbar .logo{display:flex;align-items:center;font-size:1.15rem;font-weight:900;color:var(--primary);text-decoration:none;min-width:0}
 [data-theme="dark"] .navbar .logo{color:#fff}
-.navbar .logo i{color:var(--accent);flex-shrink:0}
 .navbar .logo span{white-space:nowrap}
 .nav-links{display:flex;gap:5px;align-items:center;flex-wrap:nowrap}
 .nav-links a{text-decoration:none;color:var(--text);font-weight:700;font-size:.92rem;transition:var(--transition);padding:8px 11px;border-radius:10px;white-space:nowrap}
 .nav-links a:hover,.nav-links a.active-link{color:var(--primary-light);background:rgba(59,130,246,.1)}
 .portal-btn-nav{
- position:relative;
  background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff!important;
  padding:9px 18px!important;border-radius:50px!important;
  box-shadow:0 5px 15px rgba(59,130,246,.3);
  display:inline-flex;align-items:center;gap:6px;
 }
-.portal-btn-nav::after{
- content:'';position:absolute;top:5px;inset-inline-start:7px;
- width:7px;height:7px;border-radius:50%;background:var(--red-accent);
- box-shadow:0 0 0 2px rgba(255,255,255,.75);
- animation:redPulse 2.2s ease-in-out infinite;
-}
-@keyframes redPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}}
 .portal-btn-nav:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 10px 25px rgba(59,130,246,.5)!important}
 .nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 
@@ -118,27 +117,6 @@ body{
 }
 .theme-toggle:hover{transform:scale(1.08);background:var(--primary-light);color:#fff}
 [data-theme="dark"] .theme-toggle{color:#fff;border-color:var(--accent)}
-
-/* زر القائمة الجانبية بأيقونة الجامعة (التعديل 6) */
-.more-btn{
- background:linear-gradient(135deg,var(--primary),var(--accent))!important;
- border:none!important;color:#fff!important;
- width:40px;height:40px;border-radius:50%;font-size:.95rem;cursor:pointer;
- display:flex;align-items:center;justify-content:center;
- box-shadow:0 6px 18px rgba(59,130,246,.42);
- transition:var(--transition);
-}
-.more-btn:hover{
- transform:scale(1.12) rotate(6deg)!important;
- box-shadow:0 10px 26px rgba(139,92,246,.55)!important;
- color:#fff!important;
-}
-.more-btn::after{
- content:'';position:absolute;top:4px;inset-inline-end:5px;
- width:6px;height:6px;border-radius:50%;background:var(--red-accent);
- box-shadow:0 0 0 1.5px rgba(255,255,255,.85);
-}
-.more-btn{position:relative}
 
 /* ═══ شريط الأخبار ═══ */
 .ticker-wrap{
@@ -269,14 +247,9 @@ html[dir="ltr"] .features-box li:hover{transform:translateX(5px)}
 .portal-service i{font-size:1.6rem;margin-bottom:10px;display:block}
 .portal-service span{font-size:.9rem;font-weight:700}
 .portal-cta{
- position:relative;
  display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--primary);
  padding:15px 36px;border-radius:50px;font-weight:900;font-size:1.05rem;text-decoration:none;
  box-shadow:0 10px 28px rgba(0,0,0,.25);transition:var(--transition);animation:ctaPulse 2.2s infinite;
-}
-.portal-cta::before{
- content:'';position:absolute;top:8px;inset-inline-end:12px;
- width:7px;height:7px;border-radius:50%;background:var(--red-accent);
 }
 .portal-cta:hover{transform:translateY(-3px) scale(1.03)}
 @keyframes ctaPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.45),0 10px 28px rgba(0,0,0,.25)}50%{box-shadow:0 0 0 14px rgba(255,255,255,0),0 10px 28px rgba(0,0,0,.25)}}
@@ -322,8 +295,7 @@ html[dir="ltr"] .offcanvas-drawer.show{left:0}
 .drawer-links a{text-decoration:none;color:var(--text);font-weight:700;font-size:.92rem;padding:11px 14px;border-radius:10px;background:var(--glass-bg);border:1px solid transparent;transition:var(--transition);display:flex;align-items:center;gap:11px}
 .drawer-links a:hover,.drawer-links a.active-link{background:var(--primary-light);color:#fff;transform:translateX(-4px)}
 html[dir="ltr"] .drawer-links a:hover{transform:translateX(4px)}
-.drawer-portal{background:linear-gradient(135deg,var(--primary),var(--accent))!important;color:#fff!important;position:relative}
-.drawer-portal::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--red-accent);margin-inline-start:auto;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.drawer-portal{background:linear-gradient(135deg,var(--primary),var(--accent))!important;color:#fff!important}
 
 /* ═══ الظهور والتمرير ═══ */
 .reveal{opacity:0;transform:translateY(28px);transition:all .8s ease-out}
@@ -343,9 +315,10 @@ html[dir="ltr"] .drawer-links a:hover{transform:translateX(4px)}
 @media (max-width:640px){
  .main-container{padding:12px}
  .navbar{padding:10px 12px;top:8px;gap:6px;border-radius:16px}
- .navbar .logo{font-size:.98rem;gap:6px}
+ .navbar .logo{font-size:.98rem}
+ .logo-menu-btn{font-size:1.1rem}
  .nav-actions{gap:5px}
- .theme-toggle,.more-btn{width:36px;height:36px;font-size:.9rem}
+ .theme-toggle{width:36px;height:36px;font-size:.9rem}
  .lang-trigger{padding:6px 9px;font-size:.78rem;gap:4px}
  .lang-menu{min-width:135px}
  .ticker{font-size:.82rem}
@@ -360,7 +333,8 @@ html[dir="ltr"] .drawer-links a:hover{transform:translateX(4px)}
 }
 @media (max-width:380px){
  .navbar .logo{font-size:.86rem}
- .theme-toggle,.more-btn{width:33px;height:33px}
+ .logo-menu-btn{font-size:1rem}
+ .theme-toggle{width:33px;height:33px}
 }
 </style>
 </head>
@@ -372,9 +346,14 @@ html[dir="ltr"] .drawer-links a:hover{transform:translateX(4px)}
 
  <!-- ═══ النافبار ═══ -->
  <nav class="navbar">
-  <a href="#home" class="logo" data-view="home">
-   <i class="fas fa-university"></i><span data-i18n="uni_name">جامعة المصطفى</span>
-  </a>
+  <div class="brand-wrap">
+   <button class="logo-menu-btn" onclick="toggleOffcanvas()" aria-label="القائمة الكاملة" title="القائمة الكاملة">
+    <i class="fas fa-university"></i>
+   </button>
+   <a href="#home" class="logo" data-view="home">
+    <span data-i18n="uni_name">جامعة المصطفى</span>
+   </a>
+  </div>
 
   <div class="nav-links">
    <a href="#home" data-view="home" class="active-link" data-i18n="nav_home">الرئيسية</a>
@@ -399,9 +378,6 @@ html[dir="ltr"] .drawer-links a:hover{transform:translateX(4px)}
    </div>
    <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" aria-label="الوضع الليلي">
     <i class="fas fa-moon"></i>
-   </button>
-   <button class="more-btn" onclick="toggleOffcanvas()" aria-label="القائمة الكاملة" title="القائمة الكاملة">
-    <i class="fas fa-university"></i>
    </button>
   </div>
  </nav>
@@ -606,7 +582,7 @@ html[dir="ltr"] .drawer-links a:hover{transform:translateX(4px)}
 <button class="back-top" id="backTop" aria-label="العودة إلى الأعلى"><i class="fas fa-arrow-up"></i></button>
 
 <script>
-    /* ═══════════════════════════════════════════
+/* ═══════════════════════════════════════════
    الترجمات
 ═══════════════════════════════════════════ */
 const I18N = {
@@ -630,7 +606,7 @@ const I18N = {
   portal_title:"البوابة الإلكترونية", portal_page_title:"بوابة الخدمات الإلكترونية",
   portal_intro:"منصة الخدمات الإلكترونية للطلبة: النتائج، التسجيل، الوثائق، والخدمات الأكاديمية في مكان واحد.",
   portal_page_intro:"منصة موحدة تخدم الطلبة والكادر التدريسي وتوفر الخدمات الأكاديمية والإدارية إلكترونياً.",
-  portal_enter:"الدخول إلى البوابة", portal_note:"سيتم نقلك إلى منصة الخدمات في تبويب جديد",
+  portal_enter:"الدخول إلى البوابة",portal_note:"سيتم نقلك إلى منصة الخدمات في تبويب جديد",
   serv_1:"نتائج الطلبة", serv_2:"التسجيل والقبول", serv_3:"الوثائق الرسمية", serv_4:"الجداول الدراسية", serv_5:"الأقساط والمدفوعات", serv_6:"الدعم والمساعدة",
   news_title:"آخر الأخبار", news_title_full:"أخبار الجامعة", news_intro:"نشاطات الجامعة وفعالياتها وإنجازات طلبتها وكادرها",
   about_title:"عن جامعة المصطفى",
@@ -899,7 +875,6 @@ function showView(id){
  if (!valid.includes(id)) id = 'home';
  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + id));
  document.querySelectorAll('[data-view]').forEach(a => {
-  if (a.classList.contains('logo')) return;
   a.classList.toggle('active-link', a.getAttribute('data-view') === id);
  });
  closeDrawer();
