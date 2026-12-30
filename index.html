@@ -26,6 +26,7 @@
 <style>
 :root{
  --primary:#1e3a8a;--primary-light:#3b82f6;--accent:#8b5cf6;
+ --red-accent:#c81e2b;
  --bg:#f0f4ff;--card-bg:rgba(255,255,255,.85);
  --glass-bg:rgba(255,255,255,.15);--glass-border:rgba(255,255,255,.25);
  --text:#1f2937;--text-light:#6b7280;
@@ -67,8 +68,21 @@ body{
 .nav-links{display:flex;gap:5px;align-items:center;flex-wrap:nowrap}
 .nav-links a{text-decoration:none;color:var(--text);font-weight:700;font-size:.92rem;transition:var(--transition);padding:8px 11px;border-radius:10px;white-space:nowrap}
 .nav-links a:hover,.nav-links a.active-link{color:var(--primary-light);background:rgba(59,130,246,.1)}
-.portal-btn-nav{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff!important;padding:9px 18px!important;border-radius:50px!important;box-shadow:0 5px 15px rgba(59,130,246,.3);display:inline-flex;align-items:center;gap:6px}
-.portal-btn-nav:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 10px 25px rgba(59,130,246,.5)!important;background:linear-gradient(135deg,var(--primary),var(--accent))}
+.portal-btn-nav{
+ position:relative;
+ background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff!important;
+ padding:9px 18px!important;border-radius:50px!important;
+ box-shadow:0 5px 15px rgba(59,130,246,.3);
+ display:inline-flex;align-items:center;gap:6px;
+}
+.portal-btn-nav::after{
+ content:'';position:absolute;top:5px;inset-inline-start:7px;
+ width:7px;height:7px;border-radius:50%;background:var(--red-accent);
+ box-shadow:0 0 0 2px rgba(255,255,255,.75);
+ animation:redPulse 2.2s ease-in-out infinite;
+}
+@keyframes redPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}}
+.portal-btn-nav:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 10px 25px rgba(59,130,246,.5)!important}
 .nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 
 /* قائمة اللغة المنسدلة */
@@ -97,16 +111,42 @@ body{
 .lang-menu button.active{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff}
 .lang-menu button.active::after{content:'✓';font-weight:900}
 
-.theme-toggle,.more-btn{
+.theme-toggle{
  background:var(--card-bg);border:2px solid var(--primary-light);color:var(--primary);
  width:40px;height:40px;border-radius:50%;font-size:1rem;cursor:pointer;
  display:flex;align-items:center;justify-content:center;transition:var(--transition);
 }
-.theme-toggle:hover,.more-btn:hover{transform:scale(1.08);background:var(--primary-light);color:#fff}
-[data-theme="dark"] .theme-toggle,[data-theme="dark"] .more-btn{color:#fff;border-color:var(--accent)}
+.theme-toggle:hover{transform:scale(1.08);background:var(--primary-light);color:#fff}
+[data-theme="dark"] .theme-toggle{color:#fff;border-color:var(--accent)}
+
+/* زر القائمة الجانبية بأيقونة الجامعة (التعديل 6) */
+.more-btn{
+ background:linear-gradient(135deg,var(--primary),var(--accent))!important;
+ border:none!important;color:#fff!important;
+ width:40px;height:40px;border-radius:50%;font-size:.95rem;cursor:pointer;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 6px 18px rgba(59,130,246,.42);
+ transition:var(--transition);
+}
+.more-btn:hover{
+ transform:scale(1.12) rotate(6deg)!important;
+ box-shadow:0 10px 26px rgba(139,92,246,.55)!important;
+ color:#fff!important;
+}
+.more-btn::after{
+ content:'';position:absolute;top:4px;inset-inline-end:5px;
+ width:6px;height:6px;border-radius:50%;background:var(--red-accent);
+ box-shadow:0 0 0 1.5px rgba(255,255,255,.85);
+}
+.more-btn{position:relative}
 
 /* ═══ شريط الأخبار ═══ */
-.ticker-wrap{width:100%;overflow:hidden;background:linear-gradient(90deg,var(--primary),var(--accent));color:#fff;padding:11px 0;border-radius:15px;margin-bottom:25px;box-shadow:0 10px 20px rgba(0,0,0,.15);white-space:nowrap;border:1px solid rgba(255,255,255,.2)}
+.ticker-wrap{
+ width:100%;overflow:hidden;background:linear-gradient(90deg,var(--primary),var(--accent));
+ color:#fff;padding:11px 0;border-radius:15px;margin-bottom:25px;
+ box-shadow:0 10px 20px rgba(0,0,0,.15);white-space:nowrap;
+ border:1px solid rgba(255,255,255,.2);position:relative;
+}
 .ticker{display:inline-block;animation:ticker 35s linear infinite;font-weight:700;font-size:.95rem}
 .ticker span{padding:0 50px}
 @keyframes ticker{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
@@ -118,7 +158,15 @@ body{
 
 /* ═══ Hero ═══ */
 .hero{text-align:center;padding:70px 20px;background:var(--glass-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:30px}
-.hero .hero-tag{display:inline-block;font-size:.85rem;font-weight:700;color:var(--primary-light);background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25);padding:6px 16px;border-radius:50px;margin-bottom:18px}
+.hero .hero-tag{
+ display:inline-flex;align-items:center;gap:7px;font-size:.85rem;font-weight:700;
+ color:var(--primary-light);background:rgba(59,130,246,.12);
+ border:1px solid rgba(59,130,246,.25);padding:6px 16px;border-radius:50px;margin-bottom:18px;
+}
+.hero .hero-tag::before{
+ content:'';width:7px;height:7px;border-radius:50%;background:var(--red-accent);
+ box-shadow:0 0 8px rgba(200,30,43,.55);
+}
 .hero h1{font-size:3rem;font-weight:900;background:linear-gradient(135deg,var(--primary) 0%,var(--accent) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px}
 .hero p.motto{font-size:1.25rem;color:var(--text-light);margin-bottom:30px;font-weight:600}
 .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -131,7 +179,11 @@ body{
 
 .section-title{text-align:center;font-size:1.9rem;font-weight:900;color:var(--primary);margin:55px 0 15px}
 [data-theme="dark"] .section-title{color:#fff}
-.section-title::after{content:'';display:block;width:80px;height:4px;background:linear-gradient(90deg,var(--primary-light),var(--accent));margin:14px auto 0;border-radius:4px}
+.section-title::after{
+ content:'';display:block;width:82px;height:4px;
+ background:linear-gradient(90deg,var(--primary-light),var(--accent) 78%,var(--red-accent) 100%);
+ margin:14px auto 0;border-radius:4px;
+}
 .section-intro{text-align:center;color:var(--text-light);font-size:1.05rem;font-weight:600;max-width:720px;margin:0 auto 35px;line-height:1.8}
 
 /* ═══ الإحصائيات ═══ */
@@ -156,7 +208,8 @@ body{
 .chip{padding:8px 20px;border-radius:50px;border:1px solid var(--glass-border);background:var(--card-bg);color:var(--text);font-family:inherit;font-weight:700;font-size:.9rem;cursor:pointer;transition:var(--transition)}
 .chip:hover{border-color:var(--primary-light);color:var(--primary-light)}
 .chip.active{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(59,130,246,.35)}
-.cat-badge{display:inline-block;font-size:.72rem;font-weight:800;padding:3px 12px;border-radius:50px;margin-bottom:10px;background:rgba(139,92,246,.12);color:var(--accent);border:1px solid rgba(139,92,246,.25)}
+.cat-badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:800;padding:3px 12px;border-radius:50px;margin-bottom:10px;background:rgba(139,92,246,.12);color:var(--accent);border:1px solid rgba(139,92,246,.25)}
+.cat-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--red-accent);opacity:.85}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
 .tag{font-size:.75rem;padding:4px 11px;border-radius:50px;background:rgba(59,130,246,.1);color:var(--primary-light);font-weight:700}
 [data-theme="dark"] .tag{background:rgba(59,130,246,.18)}
@@ -180,8 +233,20 @@ html[dir="ltr"] .features-box li:hover{transform:translateX(5px)}
 .goals-list{list-style:none;display:flex;flex-direction:column;gap:10px}
 .goals-list li{display:flex;gap:10px;align-items:flex-start}
 .goals-list li i{color:var(--accent);margin-top:5px}
-.president-card{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;border-radius:var(--radius);padding:35px;box-shadow:0 15px 40px rgba(30,58,138,.35);margin-top:22px;position:relative;overflow:hidden}
-.president-card::before{content:'\201C';position:absolute;top:-10px;inset-inline-start:20px;font-size:7rem;opacity:.15;font-family:Georgia,serif}
+.president-card{
+ background:linear-gradient(135deg,var(--primary),var(--accent));
+ color:#fff;border-radius:var(--radius);padding:35px;
+ box-shadow:0 15px 40px rgba(30,58,138,.35);margin-top:22px;
+ position:relative;overflow:hidden;
+}
+.president-card::before{
+ content:'\201C';position:absolute;top:-10px;inset-inline-start:20px;
+ font-size:7rem;opacity:.15;font-family:Georgia,serif;
+}
+.president-card::after{
+ content:'';position:absolute;bottom:0;inset-inline-start:0;
+ width:75px;height:4px;background:var(--red-accent);opacity:.9;
+}
 .president-card h3{font-size:1.25rem;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:10px}
 .president-card p{font-size:1rem;line-height:2;opacity:.95}
 
@@ -204,9 +269,14 @@ html[dir="ltr"] .features-box li:hover{transform:translateX(5px)}
 .portal-service i{font-size:1.6rem;margin-bottom:10px;display:block}
 .portal-service span{font-size:.9rem;font-weight:700}
 .portal-cta{
+ position:relative;
  display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--primary);
  padding:15px 36px;border-radius:50px;font-weight:900;font-size:1.05rem;text-decoration:none;
  box-shadow:0 10px 28px rgba(0,0,0,.25);transition:var(--transition);animation:ctaPulse 2.2s infinite;
+}
+.portal-cta::before{
+ content:'';position:absolute;top:8px;inset-inline-end:12px;
+ width:7px;height:7px;border-radius:50%;background:var(--red-accent);
 }
 .portal-cta:hover{transform:translateY(-3px) scale(1.03)}
 @keyframes ctaPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.45),0 10px 28px rgba(0,0,0,.25)}50%{box-shadow:0 0 0 14px rgba(255,255,255,0),0 10px 28px rgba(0,0,0,.25)}}
@@ -216,6 +286,10 @@ html[dir="ltr"] .features-box li:hover{transform:translateX(5px)}
 .news-card{cursor:default}
 .news-date{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--text-light);margin-bottom:10px}
 .news-date i{color:var(--accent)}
+.news-card h3::before{
+ content:'';display:inline-block;width:6px;height:6px;border-radius:50%;
+ background:var(--red-accent);margin-inline-end:7px;vertical-align:middle;opacity:.85;
+}
 
 /* ═══ الفوتر ═══ */
 .footer{margin-top:70px;padding:45px 20px 20px;background:var(--card-bg);border-radius:var(--radius) var(--radius) 0 0;border-top:1px solid var(--glass-border)}
@@ -239,7 +313,8 @@ html[dir="ltr"] .features-box li:hover{transform:translateX(5px)}
 html[dir="ltr"] .offcanvas-drawer{right:auto;left:-350px;border-left:none;border-right:1px solid var(--glass-border)}
 html[dir="ltr"] .offcanvas-drawer.show{left:0}
 .drawer-header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--glass-border);padding-bottom:13px;margin-bottom:16px}
-.drawer-header h3{font-size:1.05rem;font-weight:800;color:var(--primary)}
+.drawer-header h3{font-size:1.05rem;font-weight:800;color:var(--primary);display:flex;align-items:center;gap:8px}
+.drawer-header h3::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--red-accent)}
 [data-theme="dark"] .drawer-header h3{color:#fff}
 .close-btn{background:transparent;border:none;font-size:1.4rem;color:var(--text-light);cursor:pointer;transition:var(--transition)}
 .close-btn:hover{color:#ef4444;transform:rotate(90deg)}
@@ -247,7 +322,8 @@ html[dir="ltr"] .offcanvas-drawer.show{left:0}
 .drawer-links a{text-decoration:none;color:var(--text);font-weight:700;font-size:.92rem;padding:11px 14px;border-radius:10px;background:var(--glass-bg);border:1px solid transparent;transition:var(--transition);display:flex;align-items:center;gap:11px}
 .drawer-links a:hover,.drawer-links a.active-link{background:var(--primary-light);color:#fff;transform:translateX(-4px)}
 html[dir="ltr"] .drawer-links a:hover{transform:translateX(4px)}
-.drawer-portal{background:linear-gradient(135deg,var(--primary),var(--accent))!important;color:#fff!important}
+.drawer-portal{background:linear-gradient(135deg,var(--primary),var(--accent))!important;color:#fff!important;position:relative}
+.drawer-portal::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--red-accent);margin-inline-start:auto;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
 
 /* ═══ الظهور والتمرير ═══ */
 .reveal{opacity:0;transform:translateY(28px);transition:all .8s ease-out}
@@ -324,8 +400,8 @@ html[dir="ltr"] .drawer-links a:hover{transform:translateX(4px)}
    <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" aria-label="الوضع الليلي">
     <i class="fas fa-moon"></i>
    </button>
-   <button class="more-btn" onclick="toggleOffcanvas()" aria-label="القائمة الكاملة">
-    <i class="fas fa-ellipsis-v"></i>
+   <button class="more-btn" onclick="toggleOffcanvas()" aria-label="القائمة الكاملة" title="القائمة الكاملة">
+    <i class="fas fa-university"></i>
    </button>
   </div>
  </nav>
@@ -513,7 +589,7 @@ html[dir="ltr"] .drawer-links a:hover{transform:translateX(4px)}
 <div class="offcanvas-overlay" id="offcanvasOverlay" onclick="toggleOffcanvas()"></div>
 <div class="offcanvas-drawer" id="offcanvasDrawer">
  <div class="drawer-header">
-  <h3><i class="fas fa-bars"></i> <span data-i18n="menu_title">القائمة الكاملة</span></h3>
+  <h3><span data-i18n="menu_title">القائمة الكاملة</span></h3>
   <button class="close-btn" onclick="toggleOffcanvas()" aria-label="إغلاق"><i class="fas fa-times"></i></button>
  </div>
  <div class="drawer-links">
@@ -530,7 +606,7 @@ html[dir="ltr"] .drawer-links a:hover{transform:translateX(4px)}
 <button class="back-top" id="backTop" aria-label="العودة إلى الأعلى"><i class="fas fa-arrow-up"></i></button>
 
 <script>
-/* ═══════════════════════════════════════════
+    /* ═══════════════════════════════════════════
    الترجمات
 ═══════════════════════════════════════════ */
 const I18N = {
@@ -573,7 +649,7 @@ const I18N = {
   menu_title:"القائمة الكاملة"
  },
  en:{
-  uni_name:"Al-Mustafa University", uni_sub:"Official Private University –Baghdad",
+  uni_name:"Al-Mustafa University", uni_sub:"Official Private University – Baghdad",
   hero_motto:"Rigour... Renewal... Creativity", hero_btn:"Enter the Portal", hero_btn2:"Explore Services",
   nav_home:"Home", nav_about:"About", nav_colleges:"Colleges", nav_news:"News", nav_portal:"Portal", nav_portal_page:"E-Services", nav_contact:"Contact Us",
   ticker_text:"🎓 Al-Mustafa University – Officially recognized by the Ministry of Higher Education and Scientific Research – Founded 2013 in Baghdad 🎓",
@@ -781,7 +857,6 @@ function collegeCard(col){
 }
 
 function renderHomeColleges(){
- // أول 6 كليات في الرئيسية
  const six = DATA.colleges.slice(0, 6);
  document.getElementById('home-colleges').innerHTML = six.map(collegeCard).join('');
 }
