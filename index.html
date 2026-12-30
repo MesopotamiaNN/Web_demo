@@ -62,26 +62,52 @@ body{
  box-shadow:var(--shadow);margin-bottom:20px;position:sticky;top:15px;z-index:100;
 }
 .brand-wrap{display:flex;align-items:center;gap:8px;min-width:0}
+
+/* زر القائمة بأيقونة الجامعة داخل دائرة */
 .logo-menu-btn{
- background:transparent;border:none;color:var(--accent);
- font-size:1.25rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
- padding:4px;border-radius:10px;transition:var(--transition);flex-shrink:0;
+ width:40px;height:40px;border-radius:50%;
+ background:var(--card-bg);
+ border:2px solid var(--primary-light);
+ color:var(--primary);
+ font-size:1.05rem;cursor:pointer;
+ display:flex;align-items:center;justify-content:center;
+ padding:0;flex-shrink:0;
+ box-shadow:0 3px 10px rgba(59,130,246,.15);
+ transition:var(--transition);
 }
-.logo-menu-btn:hover{transform:scale(1.14) rotate(5deg);color:var(--primary-light)}
-[data-theme="dark"] .logo-menu-btn:hover{color:#fff}
+.logo-menu-btn:hover{
+ background:var(--primary-light);color:#fff;
+ transform:scale(1.08);
+ box-shadow:0 6px 16px rgba(59,130,246,.35);
+}
+[data-theme="dark"] .logo-menu-btn{
+ color:#fff;border-color:var(--accent);
+}
+[data-theme="dark"] .logo-menu-btn:hover{
+ background:var(--accent);color:#fff;
+}
+
 .navbar .logo{display:flex;align-items:center;font-size:1.15rem;font-weight:900;color:var(--primary);text-decoration:none;min-width:0}
 [data-theme="dark"] .navbar .logo{color:#fff}
 .navbar .logo span{white-space:nowrap}
 .nav-links{display:flex;gap:5px;align-items:center;flex-wrap:nowrap}
 .nav-links a{text-decoration:none;color:var(--text);font-weight:700;font-size:.92rem;transition:var(--transition);padding:8px 11px;border-radius:10px;white-space:nowrap}
 .nav-links a:hover,.nav-links a.active-link{color:var(--primary-light);background:rgba(59,130,246,.1)}
-.portal-btn-nav{
- background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff!important;
+
+/* زر البوابة – إصلاح لون التمرير */
+.nav-links a.portal-btn-nav{
+ background:linear-gradient(135deg,var(--primary),var(--accent))!important;
+ color:#fff!important;
  padding:9px 18px!important;border-radius:50px!important;
  box-shadow:0 5px 15px rgba(59,130,246,.3);
  display:inline-flex;align-items:center;gap:6px;
 }
-.portal-btn-nav:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 10px 25px rgba(59,130,246,.5)!important}
+.nav-links a.portal-btn-nav:hover{
+ background:linear-gradient(135deg,#172554,#6d28d9)!important;
+ color:#fff!important;
+ transform:translateY(-2px) scale(1.04);
+ box-shadow:0 10px 25px rgba(59,130,246,.5)!important;
+}
 .nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 
 /* قائمة اللغة المنسدلة */
@@ -316,7 +342,7 @@ html[dir="ltr"] .drawer-links a:hover{transform:translateX(4px)}
  .main-container{padding:12px}
  .navbar{padding:10px 12px;top:8px;gap:6px;border-radius:16px}
  .navbar .logo{font-size:.98rem}
- .logo-menu-btn{font-size:1.1rem}
+ .logo-menu-btn{width:36px;height:36px;font-size:.95rem}
  .nav-actions{gap:5px}
  .theme-toggle{width:36px;height:36px;font-size:.9rem}
  .lang-trigger{padding:6px 9px;font-size:.78rem;gap:4px}
@@ -333,7 +359,7 @@ html[dir="ltr"] .drawer-links a:hover{transform:translateX(4px)}
 }
 @media (max-width:380px){
  .navbar .logo{font-size:.86rem}
- .logo-menu-btn{font-size:1rem}
+ .logo-menu-btn{width:33px;height:33px;font-size:.88rem}
  .theme-toggle{width:33px;height:33px}
 }
 </style>
@@ -581,8 +607,7 @@ html[dir="ltr"] .drawer-links a:hover{transform:translateX(4px)}
 
 <button class="back-top" id="backTop" aria-label="العودة إلى الأعلى"><i class="fas fa-arrow-up"></i></button>
 
-<script>
-/* ═══════════════════════════════════════════
+<script>/* ═══════════════════════════════════════════
    الترجمات
 ═══════════════════════════════════════════ */
 const I18N = {
@@ -606,7 +631,7 @@ const I18N = {
   portal_title:"البوابة الإلكترونية", portal_page_title:"بوابة الخدمات الإلكترونية",
   portal_intro:"منصة الخدمات الإلكترونية للطلبة: النتائج، التسجيل، الوثائق، والخدمات الأكاديمية في مكان واحد.",
   portal_page_intro:"منصة موحدة تخدم الطلبة والكادر التدريسي وتوفر الخدمات الأكاديمية والإدارية إلكترونياً.",
-  portal_enter:"الدخول إلى البوابة",portal_note:"سيتم نقلك إلى منصة الخدمات في تبويب جديد",
+  portal_enter:"الدخول إلى البوابة", portal_note:"سيتم نقلك إلى منصة الخدمات في تبويب جديد",
   serv_1:"نتائج الطلبة", serv_2:"التسجيل والقبول", serv_3:"الوثائق الرسمية", serv_4:"الجداول الدراسية", serv_5:"الأقساط والمدفوعات", serv_6:"الدعم والمساعدة",
   news_title:"آخر الأخبار", news_title_full:"أخبار الجامعة", news_intro:"نشاطات الجامعة وفعالياتها وإنجازات طلبتها وكادرها",
   about_title:"عن جامعة المصطفى",
